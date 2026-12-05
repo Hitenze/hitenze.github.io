@@ -145,15 +145,23 @@
       root.classList.remove('nav-collapsed');
       var collapse = false;
       if (wide.matches) {
+        // Measured from the boxes of the top-level items and the header's own children, not from
+        // scrollWidth: an open "More" panel (absolutely positioned, and forced open in menu mode)
+        // would otherwise count as overflow and keep the nav collapsed.
         var lis = nav.querySelectorAll('.site-nav > ul > li');
-        var ul = nav.querySelector('ul');
         var first = lis[0].getBoundingClientRect(), last = lis[lis.length - 1].getBoundingClientRect();
+        var navBox = nav.getBoundingClientRect();
+        var barBox = bar.getBoundingClientRect();
+        var barRight = barBox.right - parseFloat(getComputedStyle(bar).paddingRight);
+        var spill = last.right > navBox.right + 1;
+        for (var c = 0; c < bar.children.length && !spill; c++) {
+          var cb = bar.children[c].getBoundingClientRect();
+          if (cb.width > 0 && cb.right > barRight + 1) spill = true;
+        }
         var bs = getComputedStyle(brand);
         var lh = parseFloat(bs.lineHeight) || 0;
         var brandText = brand.getBoundingClientRect().height - parseFloat(bs.paddingTop) - parseFloat(bs.paddingBottom);
-        collapse = Math.abs(last.top - first.top) > 1 ||
-          ul.scrollWidth > ul.clientWidth + 1 ||
-          bar.scrollWidth > bar.clientWidth + 1 ||
+        collapse = Math.abs(last.top - first.top) > 1 || spill ||
           (lh > 0 && brandText > lh * 1.5);
       }
       if (collapse) root.classList.add('nav-collapsed');

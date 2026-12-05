@@ -161,19 +161,28 @@ html.menu-ready.nav-collapsed .more-panel { position: static; min-width: 0; padd
 html.menu-ready.nav-collapsed .site-nav .more-panel a { padding: 0 4px; }
 
 @media (min-width: 56em) {
-  .brand { margin-right: 16px; }
-  .site-nav { order: 1; flex: 1; }
+  /* Name at the left edge; the links as one group at the right end, next to the theme button.
+     Every link has the same side padding, so the space between any two words is the same
+     whatever their length, and the free space sits between the name and the links. */
+  .brand { margin-right: auto; }
+  .site-nav { order: 1; flex: 0 1 auto; }
+  .site-nav > ul { justify-content: flex-end; }
   .theme-toggle { order: 2; }
+  /* Cancel the 8px flex gap before the theme button, so the space from "More" to the icon
+     (link padding + the button's own inset) reads as one more gap of the same row. */
+  html.menu-ready:not(.nav-collapsed) .theme-toggle { margin-left: -8px; }
   /* Without the menu script: when the inline nav does not fit beside the name (enlarged text),
      the whole nav moves to its own row under the name instead of wrapping beside it. */
   html:not(.menu-ready) .site-header .wrap { flex-wrap: wrap; }
   html:not(.menu-ready) .site-nav { flex: 1 1 auto; }
+  /* With the script, a row that does not fit wraps and site.js collapses it to the Menu button.
+     Without it, the right-aligned links wrap onto further rows. Either way "More" is the last
+     item, flush with the right end of its row, so its panel opens leftwards from its right edge
+     and never reaches past the screen (no horizontal scroll, with or without JavaScript). */
+  html:not(.nav-collapsed) .more-panel { left: auto; right: 0; }
 }
 @media (min-width: 64em) {
-  /* minus the 8px flex gap, so the first nav link lines up with the content column */
-  .brand { margin-right: 0; width: calc(var(--label) + var(--gap) - 8px); }
   .site-nav a, .more-btn { padding: 0 12px; }
-  .site-nav > ul > li:first-child > a { padding-left: 0; }
 }
 /* Short viewports (phone landscape): header scrolls away */
 @media (max-height: 31.25em) {
@@ -378,35 +387,42 @@ button.email:hover .addr { text-decoration-thickness: 2px; }
 .pillars { display: grid; }
 .pillars li { padding: 18px 0; border-top: 1px solid var(--rule); }
 .pillars li:first-child { border-top: 0; padding-top: 0; }
-.pillars h3 { font: 700 1.1875rem/1.3 var(--serif); }
-.pillars p { margin-top: 6px; max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; }
+.pillars h3 { font: 700 1.1875rem/1.3 var(--serif); text-wrap: balance; }
+.pillars p { margin-top: 6px; max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 .foundation { margin-top: 4px; border-top: 2px solid var(--ink); padding-top: 16px; overflow-wrap: break-word; }
 .foundation-label { font: 500 0.875rem/1.5 var(--sans); color: var(--muted); }
 .foundation h3 { margin-top: 2px; font: 600 1.375rem/1.25 var(--serif); text-wrap: balance; }
-.foundation-text { margin-top: 6px; max-width: 66ch; font-size: 1.0625rem; line-height: 1.6; }
-@media (min-width: 47.5em) {
-  .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; }
+.foundation-text { margin-top: 6px; max-width: 66ch; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.is-research > .body {
+  container: research / inline-size;
+  /* One title column shared by the three directions and the foundation, so every row lines up.
+     Its width holds the longest titles on one line: "High-Performance Computing" at the row title
+     size and "Numerical Linear Algebra" at the foundation title size are each about 19-19.5rem in
+     the serif, and about 20.5rem in the Georgia fallback, so 21rem keeps both on one line whichever
+     font loads. In rem, so it scales with the text. */
+  --research-tracks: minmax(0, 21rem) minmax(0, 1fr);
+  --research-gap: 40px;
+}
+/* Rows (title left, text right) only when the section body is wide enough: about 45em leaves the
+   text column at least ~22em next to the title column. In em, so tablets, browser zoom and enlarged
+   text fall back to the stacked layout above instead of squeezing the titles. */
+@container research (width >= 45em) {
   .pillars li {
-    display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start;
-    border-top: 0; padding: 0 24px 28px; border-left: 1px solid var(--rule);
+    display: grid; grid-template-columns: var(--research-tracks); column-gap: var(--research-gap);
+    align-items: baseline; padding: 22px 0;
   }
-  .pillars li:first-child { padding-left: 0; border-left: 0; }
-  .pillars li:last-child { padding-right: 0; }
+  .pillars li:first-child { padding-top: 0; }
   .pillars h3 { font-size: 1.3125rem; }
-  .pillars p { margin-top: 8px; font-size: 1rem; }
-  .foundation { margin-top: 0; padding-top: 20px; }
-  .foundation h3 { font-size: 1.5rem; }
-  /* The foundation spans the full rule on the same three tracks as the pillars: heading under the
-     first column, text across the other two. Only when the column is wide enough (in em, so enlarged
-     text falls back to the stacked layout above). */
-  .is-research > .body { container: research / inline-size; }
-  @container research (width >= 42em) {
-    .foundation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: baseline; }
-    .foundation-label { grid-column: 1 / -1; }
-    .foundation h3 { grid-column: 1; padding-right: 24px; }
-    /* 25px = the pillars' 24px column padding + 1px column rule, so the text starts with column two */
-    .foundation-text { grid-column: 2 / -1; margin-top: 0; padding-left: 25px; max-width: none; }
+  .pillars p { margin-top: 0; max-width: 66ch; font-size: 1rem; }
+  /* The foundation uses the same two columns: the label above its title on the left, the text on
+     the right starting at the same edge as the descriptions above it. */
+  .foundation {
+    display: grid; grid-template-columns: var(--research-tracks); column-gap: var(--research-gap);
+    align-items: baseline; margin-top: 0; padding-top: 20px;
   }
+  .foundation-label { grid-column: 1; grid-row: 1; }
+  .foundation h3 { grid-column: 1; grid-row: 2; font-size: 1.5rem; }
+  .foundation-text { grid-column: 2; grid-row: 2; margin-top: 0; max-width: 66ch; }
 }
 @media (min-width: 64em) { .section.is-research { padding: 72px 0; } .pillars p { font-size: 1.0625rem; } }
 
@@ -553,8 +569,10 @@ html.dark-mode .img-dark { display: block; }
 }
 .site-footer nav a, .site-footer button.email { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer nav { container: footnav / inline-size; }
-@container footnav (width < 12.75em) { .site-footer nav ul { grid-template-columns: max-content; } }
-@media (min-width: 22.5em) { @container footnav (width >= 18.75em) { .site-footer nav ul { grid-template-columns: repeat(3, max-content); } } }
+/* Thresholds leave slack over the widest row ("Service & Outreach" beside "Google Scholar"),
+   so enlarged text drops a column instead of pushing the page wider than the screen. */
+@container footnav (width < 15em) { .site-footer nav ul { grid-template-columns: max-content; } }
+@media (min-width: 22.5em) { @container footnav (width >= 19.5em) { .site-footer nav ul { grid-template-columns: repeat(3, max-content); } } }
 @media (min-width: 37.5em) { @container footnav (width >= 36em) { .site-footer nav ul { grid-template-columns: repeat(4, max-content); } } }
 @media (min-width: 75em) { .site-footer nav ul { display: flex; flex-wrap: wrap; column-gap: 20px; } }
 .copyright { margin-top: 18px; font: 400 0.875rem var(--sans); color: var(--muted); }
