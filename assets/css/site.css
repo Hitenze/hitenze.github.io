@@ -213,6 +213,9 @@ html.menu-ready.nav-collapsed .site-nav .more-panel a { padding: 0 4px; }
    line, and only when the column is narrower than the compound (enlarged text on a phone) does
    it wrap inside, at the hyphen, so the word never runs past the screen edge. */
 .compound { display: inline-block; }
+/* Recruiting line under the statement; its link jumps to #prospective. Sans like the role and links,
+   so it reads as a note beneath the lead rather than part of it. */
+.recruit { margin-top: 14px; font: 400 1rem/1.55 var(--sans); text-wrap: pretty; }
 .hero-links {
   grid-column: 1 / -1;
   display: flex; flex-wrap: wrap; column-gap: 18px;
@@ -242,6 +245,7 @@ button.email:hover .addr { text-decoration-thickness: 2px; }
   .hero h1 { font-size: 2.875rem; }
   .role { font-size: 1.0625rem; margin-top: 8px; }
   .lead { font-size: 1.25rem; line-height: 1.5; }
+  .recruit { margin-top: 16px; font-size: 1.0625rem; }
   .hero-links { font-size: 1rem; column-gap: 24px; }
 }
 @media (min-width: 64em) {
@@ -324,6 +328,9 @@ button.email:hover .addr { text-decoration-thickness: 2px; }
   .section > h2 { margin-bottom: 0; padding-top: 2px; }
   .section > .body { min-width: 0; }
   .section.is-short { padding: 48px 0; }
+  /* The label column is a fixed 160px; with a large default font "Prospective" alone can be wider,
+     so it breaks inside rather than running into the content column. No effect when it fits. */
+  #prospective > h2 { overflow-wrap: break-word; }
 }
 @media (max-height: 31.25em) { .section { scroll-margin-top: 8px; } }
 .body > * + h3.subhead { margin-top: 36px; }
