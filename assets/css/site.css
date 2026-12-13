@@ -216,6 +216,18 @@ html.menu-ready.nav-collapsed .site-nav .more-panel a { padding: 0 4px; }
 /* Recruiting line under the statement; its link jumps to #prospective. Sans like the role and links,
    so it reads as a note beneath the lead rather than part of it. */
 .recruit { margin-top: 14px; font: 400 1rem/1.55 var(--sans); text-wrap: pretty; }
+/* Small yellow "New" pill at the start of the recruiting line. Sized in em so it follows the line's
+   font size, zoom and enlarged text; shorter than the line height, so line spacing is unchanged.
+   The edge is a darker mix of the fill so the pill stays outlined on the cream light-mode paper. */
+.new-badge {
+  display: inline-block; white-space: nowrap;
+  padding: 0.12em 0.5em; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--new-bg) 70%, var(--new-ink));
+  background: var(--new-bg); color: var(--new-ink);
+  font: 700 0.75em/1.2 var(--sans); letter-spacing: 0.03em;
+  vertical-align: 0.1em;
+}
+@media (forced-colors: active) { .new-badge { border-color: CanvasText; } }
 .hero-links {
   grid-column: 1 / -1;
   display: flex; flex-wrap: wrap; column-gap: 18px;

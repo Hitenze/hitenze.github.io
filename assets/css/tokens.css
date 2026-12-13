@@ -59,6 +59,9 @@
   --tint-green: color-mix(in srgb, var(--data-green) 14%, var(--paper));
   --tint-orange: color-mix(in srgb, var(--data-orange) 14%, var(--paper));
   --tint-red: color-mix(in srgb, var(--data-red) 14%, var(--paper));
+  /* "New" badge: yellow fill with dark text in both themes (about 10:1 light, above 7:1 dark). */
+  --new-bg: #f5c84c;
+  --new-ink: #1b222b;
   --serif: 'STIX Two Text', Georgia, 'Times New Roman', serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -79,6 +82,8 @@
     --data-green: #7fd19b;
     --data-orange: #f2b45a;
     --data-purple: #c9a3e6;
+    --new-bg: #e9bd4a;
+    --new-ink: #10161d;
     color-scheme: dark;
   }
 }
@@ -96,5 +101,7 @@ html.dark-mode {
   --data-green: #7fd19b;
   --data-orange: #f2b45a;
   --data-purple: #c9a3e6;
+  --new-bg: #e9bd4a;
+  --new-ink: #10161d;
   color-scheme: dark;
 }
